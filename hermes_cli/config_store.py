@@ -81,6 +81,8 @@ def _merge_user_config_into(
         raise TypeError(f"top-level YAML must be a mapping, got {type(loaded_doc).__name__}")
     user_config = loaded_doc or {}
     _CONFIG_PARSE_FAILURES.pop(path_key, None)
+    user_config, ext_paths = _config._resolve_config_extends(user_config, target_path)
+    _config._CONFIG_EXTENDED_PATHS[path_key] = ext_paths
     if "agent" in user_config or "max_turns" in user_config:  # non-mapping `agent:` -> defaults (#144067)
         agent_user = user_config["agent"] = section_mapping(user_config, "agent")
         if "max_turns" in user_config and agent_user.get("max_turns") is None:
