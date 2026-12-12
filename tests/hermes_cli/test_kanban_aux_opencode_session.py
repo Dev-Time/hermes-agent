@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import pytest
 
-import hermes_cli.goals as goals_mod
+import hermes_cli.goals.manager as goals_mod
 from hermes_cli import kanban_decompose as decompose
 from hermes_cli import kanban_specify as specify
 
