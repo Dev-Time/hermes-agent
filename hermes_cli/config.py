@@ -1776,10 +1776,10 @@ def _read_raw_config_impl(
         _CONFIG_PARSE_FAILURES.pop(path_key, None)  # the file reads now (a transient error left the record)
 
         try:
-            data, ext_paths = _resolve_config_extends(data, config_path)
+            data, ext_paths = _resolve_config_extends(data, target_path)
             _CONFIG_EXTENDED_PATHS[path_key] = ext_paths
         except Exception as e:
-            _warn_config_parse_failure(config_path, e)
+            _warn_config_parse_failure(target_path, e)
             return FailedConfigRead(error=e)
 
         # The cache stores its own deepcopy. The readonly path returns THAT object (identity
